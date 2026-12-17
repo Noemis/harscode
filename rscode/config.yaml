@@ -1,0 +1,27 @@
+name: RSCode Editor
+description: RSCode — Visual Studio Code rebuilt in Rust, running in Home Assistant
+version: "1.151.0.1"
+slug: rscode
+url: https://github.com/rokartur/rscode
+arch:
+  - amd64
+  - aarch64
+init: false
+startup: application
+boot: manual
+panel_icon: mdi:language-cpp
+panel_title: RSCode
+ports:
+  8080/tcp: null
+ports_description:
+  8080/tcp: RSCode web desktop (noVNC)
+map:
+  - config:rw
+options:
+  workspace: /config/rscode
+  theme: dark
+  args: ""
+schema:
+  workspace: str
+  theme: list(dark|light)
+  args: str?
