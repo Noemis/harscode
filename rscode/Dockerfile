@@ -8,7 +8,7 @@ ENV DEBIAN_FRONTEND=noninteractive
 RUN apt-get update && apt-get install -y --no-install-recommends \
     xvfb x11vnc novnc websockify \
     libwebkit2gtk-4.1-0 libgtk-3-0 libssl3 \
-    ca-certificates curl dpkg xz-utils file \
+    ca-certificates curl dpkg xz-utils file jq \
     && rm -rf /var/lib/apt/lists/*
 
 COPY run.sh /run.sh
