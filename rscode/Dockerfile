@@ -14,4 +14,8 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
 COPY run.sh /run.sh
 RUN chmod a+x /run.sh
 
+# noVNC web client answers on 8080; a hang or dead websockify fails this.
+HEALTHCHECK --interval=30s --timeout=5s --start-period=15s --retries=3 \
+    CMD curl --fail -s http://127.0.0.1:8080/ || exit 1
+
 CMD [ "/run.sh" ]
