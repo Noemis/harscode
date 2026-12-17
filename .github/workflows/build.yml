@@ -31,9 +31,13 @@ jobs:
           registry: ghcr.io
           username: ${{ github.actor }}
           password: ${{ secrets.GITHUB_TOKEN }}
+      - id: meta
+        run: echo "version=$(grep -m1 '^version:' rscode/config.yaml | tr -d '\"' | awk '{print $2}')" >> "$GITHUB_OUTPUT"
       - uses: docker/build-push-action@v6
         with:
           context: ./rscode
           platforms: ${{ matrix.platform }}
           push: true
-          tags: ${{ env.IMAGE }}-${{ matrix.arch }}:latest
+          tags: |
+            ${{ env.IMAGE }}-${{ matrix.arch }}:latest
+            ${{ env.IMAGE }}-${{ matrix.arch }}:${{ steps.meta.outputs.version }}
