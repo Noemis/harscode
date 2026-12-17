@@ -45,7 +45,9 @@ RSBIN="$(find /data/rscode/app -type f -name rscode -perm -u+x | head -n1)"
 [ -n "$RSBIN" ] || fatal "rscode binary not found in extracted package"
 
 # Virtual display + VNC server + noVNC web client on port 8080.
-Xvfb :99 -screen 0 1600x900x24 &
+# xkbcomp emits harmless "Could not resolve keysym XF86..." warnings at
+# startup; filter them so the add-on log stays readable.
+Xvfb :99 -screen 0 1600x900x24 2> >(grep -viE "resolve keysym|xkbcomp" >&2 || true) &
 sleep 2
 x11vnc -display :99 -forever -shared -rfbport 5900 &
 websockify --web=/usr/share/novnc 8080 localhost:5900 &
