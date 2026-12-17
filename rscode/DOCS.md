@@ -14,6 +14,14 @@ browser via a built-in web desktop (noVNC).
    container's internal port 8080 automatically. The noVNC page shows the
    RSCode window. Click inside to give it keyboard focus.
 
+## Pre-built images
+
+The add-on uses pre-built images from `ghcr.io/noemis/harscode/rscode-<arch>` —
+HA only downloads, no local build. The images are built and pushed by
+`.github/workflows/build.yml` on every push to `main`. Make the package
+public under the repo's **Actions → General → Workflow permissions**, or the
+first workflow run will fail to publish to ghcr.io.
+
 ## Options
 
 | Option | Default | Description |
