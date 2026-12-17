@@ -1,6 +1,6 @@
 name: RSCode Editor
 description: RSCode — Visual Studio Code rebuilt in Rust, running in Home Assistant
-version: "1.151.0.1"
+version: "1.151.0.2"
 slug: rscode
 url: https://github.com/noemis/harscode
 arch:
