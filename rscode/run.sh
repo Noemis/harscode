@@ -44,6 +44,11 @@ fi
 RSBIN="$(find /data/rscode/app -type f -name rscode -perm -u+x | head -n1)"
 [ -n "$RSBIN" ] || fatal "rscode binary not found in extracted package"
 
+# The .deb is extracted without apt dependency resolution; surface any
+# missing shared libraries in the add-on log instead of a bare exit 127.
+MISSING="$(ldd "$RSBIN" 2>/dev/null | awk '/not found/{print $1}' | sort -u | tr '\n' ' ')"
+[ -z "$MISSING" ] || fatal "missing shared libraries: $MISSING"
+
 # Virtual display + VNC server + noVNC web client on port 8080.
 # xkbcomp emits harmless "Could not resolve keysym XF86..." warnings at
 # startup; filter them so the add-on log stays readable.
