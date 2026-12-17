@@ -1,4 +1,5 @@
-ARG BUILD_FROM=debian:bookworm-slim
+# RSCode binaries need glibc 2.39+ (bookworm has 2.36); ubuntu 24.04 matches.
+ARG BUILD_FROM=ubuntu:24.04
 FROM ${BUILD_FROM}
 
 ENV DEBIAN_FRONTEND=noninteractive
